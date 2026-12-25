@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142342">
+  <meta name="description" content="Something thoughtful is on its way. Discover Servaddis soon.">
+  <title>Servaddis — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142342;
+      --navy-deep: #0b152a;
+      --navy-soft: #1c3155;
+      --gold: #dfaF45;
+      --gold-bright: #f0c15b;
+      --ink: #f8f7f3;
+      --muted: #aab3c3;
+      --line: rgba(255,255,255,.12);
+      --panel: rgba(255,255,255,.055);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      color: var(--ink); background: var(--navy-deep);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(39,65,106,.55), transparent 48%),
+        radial-gradient(ellipse at 8% 90%, rgba(223,175,69,.075), transparent 32%),
+        linear-gradient(135deg, #101d36 0%, #142342 48%, #0b152a 100%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      height: 104px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); animation: fadeDown .8s ease both;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; }
+    .brand img { width: 48px; height: 48px; border-radius: 14px; display: block; }
+    .brand-name { font: 700 19px/1 "Manrope", sans-serif; letter-spacing: -.045em; }
+    .brand-caption { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .top-note { display: flex; align-items: center; gap: 10px; color: #d8deea; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(223,175,69,.12); animation: pulse 2.4s infinite; }
+    main { min-height: calc(100svh - 174px); display: grid; place-items: center; padding: 76px 0 86px; }
+    .hero { width: 100%; text-align: center; position: relative; }
+    .visual {
+      width: 168px; height: 168px; margin: 0 auto 43px; position: relative; display: grid; place-items: center;
+      animation: rise .95s .1s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .visual::before, .visual::after {
+      content: ""; position: absolute; border: 1px solid rgba(223,175,69,.18); border-radius: 50%;
+      inset: 0; animation: orbit 22s linear infinite;
+    }
+    .visual::after { inset: 12px; border-color: rgba(255,255,255,.09); animation-direction: reverse; animation-duration: 30s; }
+    .orbit-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright);
+      top: 15px; right: 27px; box-shadow: 0 0 18px rgba(240,193,91,.8);
+    }
+    .logo-halo {
+      width: 108px; height: 108px; border-radius: 39px; overflow: hidden; position: relative; z-index: 1;
+      box-shadow: 0 22px 70px rgba(0,0,0,.28), 0 0 65px rgba(223,175,69,.11);
+      transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease;
+    }
+    .logo-halo:hover { transform: translateY(-7px) rotate(-2deg) scale(1.035); box-shadow: 0 30px 75px rgba(0,0,0,.35), 0 0 75px rgba(223,175,69,.2); }
+    .logo-halo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 11px; margin-bottom: 22px; color: var(--gold-bright);
+      font-size: 11px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase;
+      animation: rise .8s .2s both;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 25px; height: 1px; background: rgba(223,175,69,.65); }
+    h1 {
+      max-width: 900px; margin: 0 auto; font: 500 clamp(48px, 7.3vw, 88px)/1.04 "Manrope", sans-serif;
+      letter-spacing: -.075em; text-wrap: balance; animation: rise .9s .28s both;
+    }
+    h1 span { color: var(--gold); }
+    .intro {
+      max-width: 520px; margin: 24px auto 0; color: #b9c2d1; font-size: 16px; line-height: 1.8;
+      animation: rise .9s .38s both;
+    }
+    .signup { width: min(100%, 480px); margin: 38px auto 0; animation: rise .9s .48s both; }
+    .form-row {
+      display: flex; gap: 7px; padding: 6px; border: 1px solid rgba(255,255,255,.17);
+      border-radius: 999px; background: rgba(255,255,255,.065); backdrop-filter: blur(14px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.14); transition: border-color .25s, box-shadow .25s;
+    }
+    .form-row:focus-within { border-color: rgba(240,193,91,.75); box-shadow: 0 0 0 4px rgba(223,175,69,.09), 0 15px 45px rgba(0,0,0,.18); }
+    input {
+      min-width: 0; flex: 1; border: 0; outline: 0; padding: 0 18px; color: white; background: transparent;
+      font: 14px "DM Sans", sans-serif;
+    }
+    input::placeholder { color: #9ca8ba; opacity: 1; }
+    .submit {
+      border: 0; border-radius: 999px; padding: 14px 22px; color: #17233a; background: var(--gold);
+      font: 700 12px "DM Sans", sans-serif; letter-spacing: .025em; cursor: pointer; white-space: nowrap;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+    .submit:hover { background: var(--gold-bright); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(223,175,69,.22); }
+    .submit:active { transform: scale(.97); }
+    .form-hint { min-height: 20px; margin: 13px 8px 0; color: #8794a9; font-size: 11px; letter-spacing: .015em; }
+    .form-hint.success { color: var(--gold-bright); }
+    .form-hint.error { color: #ffb2a8; }
+    .rule { width: 1px; height: 44px; margin: 57px auto 25px; background: linear-gradient(transparent, rgba(223,175,69,.65), transparent); }
+    .footnote { color: #8794a9; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    footer {
+      min-height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      border-top: 1px solid var(--line); color: #8491a6; font-size: 11px; letter-spacing: .04em;
+    }
+    .footer-mark { display: flex; align-items: center; gap: 8px; }
+    .footer-mark i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .social { display: flex; gap: 22px; }
+    .social a { transition: color .2s; }
+    .social a:hover { color: var(--gold-bright); }
+    .ambient { position: fixed; z-index: -1; width: 360px; height: 360px; border-radius: 50%; filter: blur(90px); opacity: .1; pointer-events: none; }
+    .ambient.one { background: #dba943; left: -210px; top: 20%; }
+    .ambient.two { background: #4169a8; right: -210px; bottom: 5%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(223,175,69,0); } }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 40px, 520px); }
+      .topbar { height: 82px; }
+      .brand img { width: 42px; height: 42px; border-radius: 12px; }
+      .brand-name { font-size: 17px; }
+      .top-note { font-size: 9px; letter-spacing: .08em; }
+      main { min-height: calc(100svh - 142px); padding: 56px 0 60px; }
+      .visual { width: 144px; height: 144px; margin-bottom: 34px; }
+      .logo-halo { width: 94px; height: 94px; border-radius: 32px; }
+      h1 { font-size: clamp(47px, 12vw, 66px); }
+      .intro { max-width: 390px; font-size: 14px; margin-top: 18px; }
+      .signup { margin-top: 29px; }
+      .form-row { border-radius: 18px; flex-direction: column; padding: 8px; }
+      input { height: 45px; padding: 0 12px; }
+      .submit { width: 100%; min-height: 46px; }
+      .rule { margin-top: 40px; }
+      footer { min-height: 75px; flex-wrap: wrap; justify-content: center; padding: 18px 0; text-align: center; }
+    }
+
+    /* Nearly-invisible hospitality-inspired line pattern: tableware, cloche and hotel key motifs */
+    body::after {
+      opacity: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none'%3E%3Cg stroke='%23c9a45c' stroke-width='1.1' opacity='.12'%3E%3Ccircle cx='65' cy='65' r='25'/%3E%3Ccircle cx='65' cy='65' r='19'/%3E%3Cpath d='M40 65h50M65 40v50M166 42c14 0 25 11 25 25h-50c0-14 11-25 25-25Z M141 67h50M166 67v9M157 76h18'/%3E%3Cpath d='M49 170c0-14 7-23 16-23s16 9 16 23v20H49v-20ZM57 147v-8M73 147v-8M65 190v13M55 203h20'/%3E%3Cpath d='M164 151v53M157 151v17c0 7 14 7 14 0v-17M157 204h14M191 151v53M184 151v17c0 7 14 7 14 0v-17'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 260px 260px;
+      background-repeat: repeat;
+      pointer-events: none;
+    }
+    .countdown { margin-top: 35px; }
+    .countdown-grid { align-items: center; }
+    .time-unit strong { text-shadow: 0 5px 18px rgba(20,35,66,.06); }
+    .time-unit { min-width: 72px; gap: 9px; }
+    @media (max-width: 640px) {
+      .countdown { margin-top: 30px; }
+      .time-unit { min-width: 55px; gap: 8px; }
+      .countdown-grid { gap: 14px; }
+      .countdown-grid > i { font-size: 28px; }
+    }
+
+    .toast {
+      position: fixed; z-index: 20; right: 26px; bottom: 26px; display: flex; align-items: center; gap: 13px;
+      max-width: min(390px, calc(100vw - 36px)); padding: 16px 20px; border: 1px solid rgba(20,35,66,.1);
+      border-radius: 15px; background: rgba(255,255,255,.96); box-shadow: 0 18px 55px rgba(20,35,66,.16);
+      color: #172b4b; opacity: 0; transform: translateY(18px); pointer-events: none;
+      transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-icon { width: 29px; height: 29px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: #edf5ed; color: #3d8650; font-weight: 800; }
+    .toast strong { display: block; font-size: 13px; }
+    .toast small { display: block; margin-top: 3px; color: #758196; font-size: 11px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    /* Refined light theme */
+    :root {
+      --navy: #142342;
+      --navy-deep: #ffffff;
+      --navy-soft: #eef1f6;
+      --gold: #dca83f;
+      --gold-bright: #c99125;
+      --ink: #172641;
+      --muted: #718096;
+      --line: rgba(20,35,66,.12);
+      --panel: rgba(20,35,66,.045);
+    }
+    body { color: var(--ink); background: #fff; }
+    body::before {
+      background:
+        radial-gradient(ellipse at 50% 37%, rgba(222,174,72,.13), transparent 42%),
+        radial-gradient(ellipse at 8% 90%, rgba(20,35,66,.035), transparent 32%),
+        linear-gradient(135deg, #fff 0%, #fbfaf7 52%, #f5f7fa 100%);
+    }
+    body::after { opacity: .045; }
+    .topbar { border-bottom-color: rgba(20,35,66,.12); }
+    .brand-caption, .footnote { color: #8993a3; }
+    .top-note { color: #526078; }
+    .intro { color: #68758a; }
+    .form-row {
+      background: rgba(255,255,255,.88);
+      border-color: rgba(20,35,66,.17);
+      box-shadow: 0 15px 45px rgba(20,35,66,.07);
+    }
+    .form-row:focus-within {
+      border-color: rgba(201,145,37,.75);
+      box-shadow: 0 0 0 4px rgba(220,168,63,.12), 0 15px 45px rgba(20,35,66,.09);
+    }
+    input { color: #172641; }
+    input::placeholder { color: #8c96a7; }
+    .submit { color: #fff; background: #172b4b; }
+    .submit:hover { color: #172641; background: #edc46e; }
+    .form-hint { color: #8993a3; }
+    footer { border-top-color: rgba(20,35,66,.12); color: #8490a2; }
+    .logo-halo { box-shadow: 0 22px 70px rgba(20,35,66,.14), 0 0 55px rgba(223,175,69,.15); }
+    .logo-halo img { transform-origin: 50% 9%; animation: bellRing 4.8s ease-in-out infinite; }
+    .logo-halo:hover img { animation-play-state: paused; }
+    .ambient.one { opacity: .07; }
+    .ambient.two { opacity: .045; }
+    .countdown { margin: 31px auto 0; animation: rise .9s .43s both; }
+    .countdown-label {
+      margin: 0 0 13px; color: #8b7650; font-size: 10px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .countdown-grid { display: flex; justify-content: center; align-items: flex-start; gap: clamp(18px, 4vw, 38px); }
+    .time-unit { min-width: 62px; display: grid; gap: 5px; }
+    .time-unit strong {
+      color: #172b4b; font: 800 clamp(38px, 6vw, 58px)/1 "Manrope", sans-serif;
+      letter-spacing: -.055em; font-variant-numeric: tabular-nums;
+    }
+    .time-unit span { color: #8a94a4; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .countdown-grid > i { color: #d3a344; font-style: normal; font-size: 34px; line-height: 1; opacity: .75; }
+    @keyframes bellRing {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      84% { transform: rotate(8deg); }
+      86% { transform: rotate(-7deg); }
+      88% { transform: rotate(5deg); }
+      90% { transform: rotate(-4deg); }
+      92% { transform: rotate(2deg); }
+      94% { transform: rotate(0deg); }
+    }
+    @media (max-width: 640px) {
+      .countdown { margin-top: 25px; }
+      .countdown-grid { gap: 12px; }
+      .time-unit { min-width: 54px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ambient one" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Servaddis home">
+        <img src="assets/servaddis-logo.webp" alt="">
+        <span><span class="brand-name">Servaddis</span><span class="brand-caption">A new chapter begins</span></span>
+      </a>
+      <div class="top-note"><span class="status-dot"></span> In the making</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="visual" aria-hidden="true">
+          <span class="orbit-dot"></span>
+          <div class="logo-halo"><img src="assets/servaddis-logo.webp" alt=""></div>
+        </div>
+        <div class="eyebrow">Something good is coming</div>
+        <h1 id="headline">A new experience.<br><span>Worth the wait.</span></h1>
+<section class="countdown" aria-label="Countdown to launch">
+          <p class="countdown-label">The countdown is on</p>
+          <div class="countdown-grid">
+            <div class="time-unit"><strong id="days">07</strong><span>Days</span></div>
+            <i>:</i>
+            <div class="time-unit"><strong id="hours">00</strong><span>Hours</span></div>
+            <i>:</i>
+            <div class="time-unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+            <i>:</i>
+            <div class="time-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+        </section>
+
+        <form class="signup" id="notify-form" novalidate>
+          <div class="form-row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required>
+            <button class="submit" type="submit">Keep me posted <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-hint" id="form-message" aria-live="polite">Be among the first to hear when we launch.</p>
+        </form>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="footnote">Thoughtfully made. Coming soon.</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Servaddis. All rights reserved.</span>
+      <span class="footer-mark"><i></i> Made with purpose</span>
+      <nav class="social" aria-label="Footer links"><a href="mailto:info@servaddis.com" aria-label="Email Servaddis">Get in touch</a></nav>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span><strong>You’re on the list!</strong><small>We’ll let you know when Servaddis is ready.</small></span>
+  </div>
+  <script>
+    const form = document.querySelector("#notify-form");
+    const email = document.querySelector("#email");
+    const message = document.querySelector("#form-message");
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    // Fixed launch date: 1 January 2027, midnight East Africa Time (UTC+3).
+    const launchAt = new Date("2027-01-01T00:00:00+03:00").getTime();
+    const countdownEls = {
+      days: document.querySelector("#days"),
+      hours: document.querySelector("#hours"),
+      minutes: document.querySelector("#minutes"),
+      seconds: document.querySelector("#seconds")
+    };
+    const pad = (value) => String(value).padStart(2, "0");
+    function updateCountdown() {
+      const remaining = Math.max(0, launchAt - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      countdownEls.days.textContent = pad(Math.floor(totalSeconds / 86400));
+      countdownEls.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+      countdownEls.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      countdownEls.seconds.textContent = pad(totalSeconds % 60);
+      if (remaining <= 0) {
+        document.querySelector(".countdown-label").textContent = "We’re live";
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    function showToast() {
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 5200);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const value = email.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      message.className = "form-hint";
+      if (!valid) {
+        message.textContent = "Please enter a valid email address.";
+        message.classList.add("error");
+        email.focus();
+        return;
+      }
+
+      const submitButton = form.querySelector("button");
+      submitButton.disabled = true;
+      submitButton.textContent = "Adding you…";
+
+      try {
+        // Replace this with the deployed Google Apps Script Web App URL.
+        const GOOGLE_SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzuKkj8iM9lWmamK5LO7ckEUj7wZ1FMCbddlQQzUhyE4fCyrhEA1SWXqQ5PiYriNIADew/exec";
+        if (!GOOGLE_SHEETS_ENDPOINT.startsWith("https://script.google.com/macros/s/")) {
+          throw new Error("The signup service is not connected yet.");
+        }
+
+        await fetch(GOOGLE_SHEETS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email: value, source: "Servaddis coming soon website" })
+        });
+
+        message.textContent = "You’re on the update list. Thank you!";
+        message.classList.add("success");
+        showToast();
+        email.value = "";
+        submitButton.textContent = "You’re on the list ✓";
+        setTimeout(() => {
+          submitButton.disabled = false;
+          submitButton.textContent = "Keep me posted ↗";
+        }, 3500);
+      } catch (error) {
+        message.textContent = error.message || "We couldn’t add you just now. Please try again.";
+        message.classList.add("error");
+        submitButton.disabled = false;
+        submitButton.textContent = "Keep me posted ↗";
+      }
+    });
+  </script>
+</body>
+</html>
